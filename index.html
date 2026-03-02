@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio STEAM</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --arancione:#ff914d;
+  --azzurro:#a8e6ff;
+  --giallo:#fff5a8;
+  --card:#ffffff;
+}
+
+body{
+  margin:0;
+  font-family:'Fredoka',sans-serif;
+  background:linear-gradient(135deg,var(--azzurro),var(--giallo));
+  color:#333;
+}
+
+nav{
+  background:var(--arancione);
+  padding:15px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 18px;
+  font-weight:600;
+  font-size:18px;
+}
+
+header{
+  text-align:center;
+  padding:70px 20px 40px;
+  animation:fade 1s ease;
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+h2{
+  font-size:26px;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:22px;
+  padding:25px;
+  margin:20px 0;
+  box-shadow:0 10px 25px rgba(0,0,0,0.12);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-6px);
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="j.html">Attività</a>
+  <a href="sfide.html">Sfide</a>
+  <a href="metodo.html">Metodo</a>
+  <a href="l.html">Giornata</a>
+  <a href="k.html">Diploma</a>
+</nav>
+
+<header>
+  <h1>🔧 Laboratorio di Ingegneria</h1>
+  <p>Costruiamo, sperimentiamo e impariamo insieme divertendoci!</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>🚀 Il progetto</h2>
+    <p>Questo laboratorio STEAM permette ai bambini di scoprire l’ingegneria attraverso attività pratiche e creative, lavorando in squadra e risolvendo sfide.</p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Obiettivo</h2>
+    <p>Sviluppare collaborazione, creatività e pensiero logico fino a ottenere il diploma di Piccolo Ingegnere.</p>
+  </div>
+</div>
+
+</body>
+</html>

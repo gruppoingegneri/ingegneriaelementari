@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diploma</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Fredoka',sans-serif;
+  background:linear-gradient(135deg,#a8e6ff,#fff5a8);
+  color:#333;
+  text-align:center;
+}
+
+nav{
+  background:#ff914d;
+  padding:15px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 18px;
+  font-weight:600;
+  font-size:18px;
+}
+
+h1{
+  font-size:36px;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:18px;
+  line-height:1.6;
+}
+
+.container{
+  padding:40px 20px;
+}
+
+input{
+  padding:12px;
+  font-size:18px;
+  border-radius:10px;
+  border:2px solid #ddd;
+  margin:8px;
+}
+
+button{
+  padding:12px 22px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:#4CAF50;
+  color:white;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+#certificato{
+  display:none;
+  margin-top:40px;
+  animation:fade 0.8s ease;
+}
+
+#certificato img{
+  max-width:60%;
+  height:auto;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+#downloadBtn{
+  display:none;
+  margin-top:20px;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="j.html">Attività</a>
+  <a href="sfide.html">Sfide</a>
+  <a href="metodo.html">Metodo</a>
+  <a href="l.html">Giornata</a>
+  <a href="k.html">Diploma</a>
+</nav>
+
+<div class="container">
+
+<h1>🎓 Sblocca il Certificato</h1>
+<p>Inserisci il codice ricevuto alla fine delle attività</p>
+
+<input id="codice" placeholder="Codice">
+<br>
+<button onclick="check()">Sblocca</button>
+
+<div id="certificato">
+  <img id="imgCertificato" src="certificato.png" alt="Certificato">
+  <br>
+  <button id="downloadBtn" onclick="scaricaPDF()">📥 Scarica PDF</button>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+function check(){
+  const codice = document.getElementById("codice").value;
+  if(codice === "2026"){
+    document.getElementById("certificato").style.display="block";
+    document.getElementById("downloadBtn").style.display="inline-block";
+  } else {
+    alert("Codice non corretto 🙂");
+  }
+}
+
+function scaricaPDF(){
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF("landscape");
+  const img = document.getElementById("imgCertificato");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  ctx.drawImage(img, 0, 0);
+  const imgData = canvas.toDataURL("image/png");
+  const pdfWidth = pdf.internal.pageSize.getWidth();
+  const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+  pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+  pdf.save("Diploma.pdf");
+}
+</script>
+
+</body>
+</html>
